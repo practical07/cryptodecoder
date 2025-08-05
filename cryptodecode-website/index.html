@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoDecode - Data Decryption Tool</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>🔐 Welcome Back</h2>
+                    <p>Sign in to access CryptoDecode tools</p>
+                </div>
+                
+                <form class="auth-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" required placeholder="Enter your email">
+                        <div class="error-message" id="loginEmailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-group">
+                            <input type="password" id="loginPassword" required placeholder="Enter your password">
+                            <button type="button" class="toggle-password" onclick="togglePassword('loginPassword')">👁️</button>
+                        </div>
+                        <div class="error-message" id="loginPasswordError"></div>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" id="loginBtn">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="divider">
+                    <span>Don't have an account?</span>
+                </div>
+                
+                <div class="auth-links">
+                    <a href="#" onclick="showPage('signupPage')">Create New Account</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>🚀 Join CryptoDecode</h2>
+                    <p>Create your account to get started</p>
+                </div>
+                
+                <form class="auth-form" onsubmit="handleSignup(event)">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required placeholder="Enter your full name">
+                        <div class="error-message" id="signupNameError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" required placeholder="Enter your email">
+                        <div class="error-message" id="signupEmailError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-group">
+                            <input type="password" id="signupPassword" required placeholder="Create a strong password">
+                            <button type="button" class="toggle-password" onclick="togglePassword('signupPassword')">👁️</button>
+                        </div>
+                        <div class="error-message" id="signupPasswordError"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-group">
+                            <input type="password" id="confirmPassword" required placeholder="Confirm your password">
+                            <button type="button" class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</button>
+                        </div>
+                        <div class="error-message" id="confirmPasswordError"></div>
+                    </div>
+                    
+                    <button type="submit" class="auth-btn" id="signupBtn">
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="divider">
+                    <span>Already have an account?</span>
+                </div>
+                
+                <div class="auth-links">
+                    <a href="#" onclick="showPage('loginPage')">Sign In Instead</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Page -->
+    <div id="mainPage" class="page">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <h1>🔓 CryptoDecode</h1>
+                <p>Decrypt and decode encrypted data with multiple algorithms</p>
+                <div class="user-info" id="userInfo" style="display: none;">
+                    <span id="userName">Welcome, User!</span>
+                    <button class="logout-btn" onclick="handleLogout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Quick Method Selection -->
+            <div class="methods-grid">
+                <div class="method-card" onclick="selectMethod('base64')">
+                    <div class="method-icon">📄</div>
+                    <h3>Base64</h3>
+                    <p>Decode Base64 encoded text</p>
+                </div>
+                <div class="method-card" onclick="selectMethod('url')">
+                    <div class="method-icon">🌐</div>
+                    <h3>URL Decode</h3>
+                    <p>Decode URL encoded strings</p>
+                </div>
+                <div class="method-card" onclick="selectMethod('html')">
+                    <div class="method-icon">📋</div>
+                    <h3>HTML Decode</h3>
+                    <p>Decode HTML entities</p>
+                </div>
+                <div class="method-card" onclick="selectMethod('hex')">
+                    <div class="method-icon">🔢</div>
+                    <h3>Hex Decode</h3>
+                    <p>Convert hexadecimal to text</p>
+                </div>
+                <div class="method-card" onclick="selectMethod('caesar')">
+                    <div class="method-icon">🏛️</div>
+                    <h3>Caesar Cipher</h3>
+                    <p>Decrypt Caesar cipher text</p>
+                </div>
+                <div class="method-card" onclick="selectMethod('binary')">
+                    <div class="method-icon">💻</div>
+                    <h3>Binary</h3>
+                    <p>Convert binary to text</p>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <!-- Input Section -->
+                <div class="card">
+                    <h2>🔐 Input Encrypted Data</h2>
+                    
+                    <div class="method-selector">
+                        <label for="decryptionMethod">Decryption Method:</label>
+                        <select id="decryptionMethod" onchange="updateMethodDescription()">
+                            <option value="base64">Base64 Decode</option>
+                            <option value="url">URL Decode</option>
+                            <option value="html">HTML Entity Decode</option>
+                            <option value="hex">Hexadecimal Decode</option>
+                            <option value="caesar">Caesar Cipher</option>
+                            <option value="binary">Binary Decode</option>
+                            <option value="rot13">ROT13</option>
+                            <option value="reverse">Reverse Text</option>
+                            <option value="morse">Morse Code</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group" id="keyInput" style="display: none;">
+                        <label for="decryptionKey">Key/Shift (for Caesar cipher):</label>
+                        <input type="number" id="decryptionKey" placeholder="Enter shift value (1-25)" min="1" max="25" value="3">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="encryptedData">Encrypted/Encoded Data:</label>
+                        <textarea id="encryptedData" placeholder="Paste your encrypted or encoded data here..."></textarea>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-primary" onclick="decryptData()">
+                            🔓 Decrypt/Decode
+                        </button>
+                        <button class="btn btn-secondary" onclick="clearAll()">
+                            🗑️ Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Output Section -->
+                <div class="card">
+                    <h2>📝 Decrypted Result</h2>
+                    
+                    <div class="input-group">
+                        <label for="decryptedData">Decrypted/Decoded Data:</label>
+                        <div id="decryptedData" class="result-display">
+                            Your decrypted data will appear here...
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn btn-secondary" onclick="copyResult()">
+                            📋 Copy Result
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadResult()">
+                            💾 Download
+                        </button>
+                    </div>
+
+                    <div id="statusMessage"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2025 CryptoDecode. Built for educational and legitimate purposes only.</p>
+        </div>
+    </div>
+
+    <!-- Link to JavaScript file -->
+    <script src="js/script.js"></script>
+</body>
+</html>
